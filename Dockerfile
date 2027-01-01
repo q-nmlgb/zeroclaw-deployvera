@@ -18,7 +18,7 @@ p = '/root/.nanobot/config.json'; \
 os.makedirs(os.path.dirname(p), exist_ok=True); \
 d = json.load(open(p)) if os.path.exists(p) else {}; \
 ws = d.setdefault('channels', {}).setdefault('websocket', {}); \
-sec = "136657"; \
+sec = '136657'; \
 ws.update({'enabled': True, 'host': '0.0.0.0', 'port': int(os.environ.get('PORT', 8765)), 'tokenIssueSecret': sec}); \
 json.dump(d, open(p, 'w'), indent=2); \
 print(f'[nanobot] WebUI Port: {ws[\\\"port\\\"]} | Secret: {sec}', flush=True)\" && exec nanobot gateway"]
