@@ -21,6 +21,4 @@ ENV ZEROCLAW_ALLOW_PUBLIC_BIND=true
 ENV ZEROCLAW_GATEWAY_PORT=42617
 
 EXPOSE 42617
-
-ENTRYPOINT ["zeroclaw"]
-CMD ["daemon"]
+CMD ["sh", "-c", "export ZEROCLAW_GATEWAY_PORT=${PORT:-42617}; exec zeroclaw daemon"]
