@@ -21,4 +21,4 @@ ws = d.setdefault('channels', {}).setdefault('websocket', {}); \
 sec = '136657'; \
 ws.update({'enabled': True, 'host': '0.0.0.0', 'port': int(os.environ.get('PORT', 8765)), 'tokenIssueSecret': sec}); \
 json.dump(d, open(p, 'w'), indent=2); \
-print(f'[nanobot] WebUI Port: {ws[\\\"port\\\"]} | Secret: {sec}', flush=True)\" && exec nanobot gateway"]
+print(f'[nanobot] WebUI Port: {ws[\\\"port\\\"]} | Secret: {sec}', flush=True)\" && exec nanobot webui --no-open"]
