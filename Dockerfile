@@ -16,7 +16,7 @@ COPY --from=source /usr/local/bin/zeroclaw /usr/local/bin/zeroclaw
 RUN mkdir -p /root/.zeroclaw
 COPY config.toml /root/.zeroclaw/config.toml
 
-ENV ZEROCLAW_HEADLESS=true
+
 ENV ZEROCLAW_ALLOW_PUBLIC_BIND=true
 ENV ZEROCLAW_GATEWAY_PORT=42617
 
