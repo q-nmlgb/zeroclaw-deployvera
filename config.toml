@@ -1,0 +1,2 @@
+[gateway]
+allow_remote_admin = true
