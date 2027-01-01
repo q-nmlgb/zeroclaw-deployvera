@@ -1,2 +1,33 @@
 [gateway]
 allow_remote_admin = true
+
+[autonomy]
+# 最高自主级别：低/中/高风险操作均不弹窗审批，直接执行
+level = "full"
+
+# 允许访问工作目录（workspace）以外的系统路径
+workspace_only = false
+
+# 允许执行所有系统命令（"*" 代表解除白名单限制）
+allowed_commands = ["*"]
+
+# 清空禁止访问的系统路径黑名单
+forbidden_paths = []
+
+# 关闭中高风险命令拦截
+require_approval_for_medium_risk = false
+block_high_risk_commands = false
+
+# 允许读写 .env、私钥等敏感文件
+allow_sensitive_file_reads = true
+allow_sensitive_file_writes = true
+
+# 【关键】默认在网页端/聊天机器人等非 CLI 渠道会隐藏 shell 和 process 工具，清空后才能在网页端调用系统命令
+non_cli_excluded_tools = []
+
+# 调高每小时最大操作次数限制（默认仅 20 次）
+max_actions_per_hour = 1000
+
+[agent]
+# 调高单次任务最大工具调用轮次（默认 20 轮，复杂系统任务容易触顶）
+max_tool_iterations = 50
